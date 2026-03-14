@@ -28,21 +28,34 @@ taskapi/
 │   ├── package.json
 │   ├── server.js              # Entry point
 │   └── swagger.yaml           # API docs
-├── frontend/
-│   ├── public/
-│   │   └── index.html
-│   ├── src/
-│   │   ├── pages/
-│   │   │   ├── AuthPage.js    # Login & Register UI
-│   │   │   └── Dashboard.js   # Task CRUD + Admin Stats
-│   │   ├── utils/
-│   │   │   ├── api.js         # Axios API calls
-│   │   │   └── AuthContext.js # Global auth state
-│   │   ├── App.js
-│   │   └── index.js
-│   └── package.json
-├── docker-compose.yml
-└── README.md
+├── frontend/vite-project/
+    │
+    ├── index.html                    ← HTML shell + Google Fonts (Syne + DM Sans)
+    ├── vite.config.js                ← Vite config + API proxy to backend
+    ├── package.json                  ← Dependencies (React, Axios, react-hot-toast)
+    ├── README.md
+    │
+    └── src/
+        ├── main.jsx                  ← Entry point — mounts React + Toaster
+        ├── App.jsx                   ← Root — shows AuthPage or Dashboard
+        ├── index.css                 ← CSS variables, resets, keyframe animations
+        │
+        ├── utils/
+        │   ├── api.js                ← Axios instance + all API calls
+        │   └── AuthContext.jsx       ← Global auth state (Context API)
+        |
+        ├── components/
+        │   ├── ui.module.css         ← Reusable styles: btn, input, badge, spinner, skeleton
+        │   ├── TaskCard.jsx          ← Single task card (status/priority badges, edit/delete)
+        │   ├── TaskCard.module.css
+        │   ├── TaskModal.jsx         ← Create / Edit task modal (backdrop + form)
+        │   └── TaskModal.module.css
+        │
+        └── pages/
+            ├── AuthPage.jsx          ← Login & Register (split-screen layout)
+            ├── AuthPage.module.css
+            ├── Dashboard.jsx         ← Main page: task grid, filters, admin stats
+            └── Dashboard.module.css
 ```
 
 ---
